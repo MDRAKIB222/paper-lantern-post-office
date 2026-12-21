@@ -25,7 +25,8 @@ button:focus-visible { outline: 4px solid #f26d4f; outline-offset: 2px; }
 #timerbox { display: flex; align-items: baseline; gap: 8px; color: #fff3d6; }
 .timer-label { font-size: 15px; font-weight: bold; }
 #timer { font-size: 33px; font-weight: bold; font-variant-numeric: tabular-nums; line-height: 1; }
-#timer.urgent { color: #ffb3a0; }
+#timer.urgent { color: #ffb3a0; animation: timerPulse 1s ease-in-out infinite; }
+@keyframes timerPulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.07); } }
 .top-actions { display: flex; gap: 6px; }
 .top-actions button { border: 3px solid #173f3a; background: #fff3d6; font-weight: bold; font-size: 15px;
   padding: 7px 11px; border-radius: 12px; }
@@ -118,3 +119,17 @@ button:focus-visible { outline: 4px solid #f26d4f; outline-offset: 2px; }
   font-size: 16px; font-weight: bold; display: flex; flex-direction: column; gap: 4px; }
 .results-grid b { font-size: 30px; }
 .results-grid .grade { color: #d64f2e; font-size: 40px; line-height: 1; }
+
+/* Living scene: lantern glow flickers, the ferry bobs, the bloom sways,
+   paper petals drift in the doorway. Transform-box keeps SVG pivots local. */
+.flicker { animation: flicker 2.6s ease-in-out infinite; }
+@keyframes flicker { 0%,100% { opacity: .82; } 42% { opacity: 1; } 68% { opacity: .7; } }
+.bob { animation: bob 3.4s ease-in-out infinite; }
+@keyframes bob { 0%,100% { translate: 0 0; } 50% { translate: 0 -4px; } }
+.sway { transform-box: fill-box; transform-origin: 50% 92%; animation: sway 5s ease-in-out infinite; }
+@keyframes sway { 0%,100% { transform: rotate(-1.1deg); } 50% { transform: rotate(1.1deg); } }
+.petal-fall { animation: petalFall 4.5s ease-in-out infinite; }
+@keyframes petalFall { 0%,100% { translate: 0 0; opacity: .95; } 50% { translate: -14px 26px; opacity: .75; } }
+@media (prefers-reduced-motion: reduce) {
+  .flicker, .bob, .sway, .petal-fall, #timer.urgent { animation: none; }
+}

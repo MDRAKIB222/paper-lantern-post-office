@@ -52,14 +52,14 @@ export function shotState(name) {
   play(s, OPENER);
   if (name === 'cover') {
     s.timeLeft = 684; // 11:24
-    s.message = 'Magnifier and stamp album found: sun → wave → leaf → star.';
+    s.message = 'Inside the drawer: a magnifier, and an album of four stamps.';
     return s;
   }
   play(s, KEY_SEAL);
   play(s, CODE_CLUE);
   if (name === 'greenhouse') {
     s.timeLeft = 527; // 08:47
-    s.message = 'Sunlight floods in — the plant blooms: sun 7, wave 2, leaf 9, star 4!';
+    s.message = 'Sunlight floods in — four petals open, each carrying a number.';
     return s;
   }
   play(s, NOOK_MID);

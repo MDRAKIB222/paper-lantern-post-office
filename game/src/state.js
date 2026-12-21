@@ -181,7 +181,7 @@ export function clickHotspot(s, id) {
       f.drawerOpen = true; give(s, 'magnifier');
       note(s, 'Stamp album order: sun → wave → leaf → star');
       s.selected = null;
-      return done('Inside: a Magnifier and a stamp album — sun → wave → leaf → star.', 'clunk');
+      return done('Inside: a Magnifier and a stamp album of four shapes.', 'clunk');
     case 'timetable':
       note(s, 'Dawn ferry sails at 06:45');
       return done('Timetable: “Dawn ferry sails 06:45. Set the clock to sailing time.”');
@@ -221,10 +221,10 @@ export function clickHotspot(s, id) {
       if (sel !== 'crank') return fail(WRONG.shutter);
       f.bloomed = true; s.selected = null;
       note(s, 'Petal digits: sun 7 · wave 2 · leaf 9 · star 4');
-      return done('Sunlight floods in — the plant blooms: sun 7, wave 2, leaf 9, star 4!', 'chime');
+      return done('Sunlight floods in — four petals open, each carrying a number.', 'chime');
     case 'plant':
       if (!f.bloomed) return done('A big bud, still closed. It is waiting for sunlight.');
-      return done('Four petals: sun 7 · wave 2 · leaf 9 · star 4.');
+      return done('Four petals, four numbers. The notebook remembers them in album order.');
     case 'oilShelf':
       if (f.oilTaken) return done('The shelf holds twine and labels.');
       f.oilTaken = true; give(s, 'oil');
