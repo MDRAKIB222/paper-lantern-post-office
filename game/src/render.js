@@ -33,8 +33,22 @@ const HOTSPOTS = {
   ],
 };
 
-function sealChip(label, lit, icon) {
-  return `<span class="seal-chip${lit ? ' lit' : ''}">${icon} ${label} ${lit ? '●' : '○'}</span>`;
+// Mini drawn glyphs matching the door medallions (key / keypad / paper lantern).
+const CHIP_ICONS = {
+  key: '<svg class="chip-icon" viewBox="-34 -34 68 68" aria-hidden="true"><g transform="rotate(-32)" fill="none" stroke="#173f3a" stroke-width="8" stroke-linecap="round"><circle cx="-14" cy="0" r="13"/><path d="M-2 0 L28 0 M17 0 L17 14 M28 0 L28 18"/></g></svg>',
+  code: '<svg class="chip-icon" viewBox="-34 -34 68 68" aria-hidden="true"><rect x="-20" y="-27" width="40" height="54" rx="8" fill="none" stroke="#173f3a" stroke-width="7"/><rect x="-12" y="-19" width="24" height="9" rx="3" fill="#173f3a"/><circle cx="-11" cy="0" r="4" fill="#173f3a"/><circle cx="0" cy="0" r="4" fill="#173f3a"/><circle cx="11" cy="0" r="4" fill="#173f3a"/><circle cx="-11" cy="13" r="4" fill="#173f3a"/><circle cx="0" cy="13" r="4" fill="#173f3a"/><circle cx="11" cy="13" r="4" fill="#173f3a"/></svg>',
+  lantern: '<svg class="chip-icon" viewBox="-34 -38 68 76" aria-hidden="true"><ellipse cx="0" cy="2" rx="22" ry="26" fill="#ffb84d" stroke="#f26d4f" stroke-width="6"/><path d="M-22 -6 Q0 4 22 -6 M-22 10 Q0 20 22 10" fill="none" stroke="#f26d4f" stroke-width="5"/><rect x="-10" y="-32" width="20" height="8" rx="3" fill="#173f3a"/><rect x="-10" y="26" width="20" height="8" rx="3" fill="#173f3a"/></svg>',
+};
+
+function sealChip(label, lit, kind) {
+  return `<span class="seal-chip${lit ? ' lit' : ''}">${CHIP_ICONS[kind]} ${label} ${lit ? '●' : '○'}</span>`;
+}
+
+function muteIcon(muted) {
+  const waves = muted
+    ? '<path d="M34 20 L48 34 M48 20 L34 34" stroke="#d64f2e" stroke-width="6" stroke-linecap="round"/>'
+    : '<path d="M34 18 Q42 27 34 36 M40 12 Q52 27 40 42" fill="none" stroke="#173f3a" stroke-width="5" stroke-linecap="round"/>';
+  return `<svg class="mute-icon" viewBox="0 0 56 54" aria-hidden="true"><path d="M6 20 L18 20 L30 8 L30 46 L18 34 L6 34 Z" fill="#173f3a"/>${waves}</svg>`;
 }
 
 function topBar(s) {
@@ -43,12 +57,12 @@ function topBar(s) {
   const urgent = s.timeLeft <= 120 && s.screen === 'play';
   return `<header id="topbar">
     <nav aria-label="Rooms">${tabs}</nav>
-    <div id="tracker" aria-label="Seals">${sealChip('KEY', s.seals.key, '⚿')}${sealChip('CODE', s.seals.code, '▦')}${sealChip('LANTERN', s.seals.lantern, '✦')}</div>
-    <div id="timerbox"><span class="timer-label">ferry</span><span id="timer" class="${urgent ? 'urgent' : ''}">${formatTime(s.timeLeft)}</span></div>
+    <div id="tracker" aria-label="Seals">${sealChip('KEY', s.seals.key, 'key')}${sealChip('CODE', s.seals.code, 'code')}${sealChip('LANTERN', s.seals.lantern, 'lantern')}</div>
+    <div id="timerbox"><span class="timer-label">ferry in</span><span id="timer" class="${urgent ? 'urgent' : ''}">${formatTime(s.timeLeft)}</span></div>
     <div class="top-actions">
       <button type="button" data-action="notebook">Notebook (N)</button>
       <button type="button" data-action="hint">Hint · ${s.hintsUsed}</button>
-      <button type="button" data-action="mute" aria-label="Toggle sound">${isMuted() ? '♪✕' : '♪'}</button>
+      <button type="button" data-action="mute" aria-label="${isMuted() ? 'Unmute sound' : 'Mute sound'}" title="${isMuted() ? 'Sound off — click to unmute' : 'Sound on — click to mute'}">${muteIcon(isMuted())}</button>
       <button type="button" data-action="pause" aria-label="Pause">❚❚</button>
     </div>
   </header>
@@ -139,7 +153,7 @@ function overlays(s, hint) {
   if (s.screen === 'title') return `<div class="overlay title-overlay"><section class="card title-card">
     <h1>PAPER LANTERN<br>POST OFFICE</h1>
     <p class="goal-line">Open the 3 seals. Catch the dawn ferry.</p>
-    <p>⚿ KEY &nbsp;·&nbsp; ▦ CODE &nbsp;·&nbsp; ✦ LANTERN &nbsp;—&nbsp; 12 minutes, 3 rooms, 8 locks.</p>
+    <p>${CHIP_ICONS.key} KEY &nbsp;·&nbsp; ${CHIP_ICONS.code} CODE &nbsp;·&nbsp; ${CHIP_ICONS.lantern} LANTERN &nbsp;—&nbsp; 12 minutes, 3 rooms, 8 locks.</p>
     <button type="button" class="big-btn play" data-action="play">▶ Play</button>
     <button type="button" class="big-btn ghost" data-action="howto">How to play</button>
     ${s.best ? `<p class="best">Best escape: ${formatTime(s.best.timeLeft)} left · Grade ${s.best.grade}</p>` : ''}
@@ -167,7 +181,7 @@ function overlays(s, hint) {
       <span>Seals<b>3 / 3 ●●●</b></span>
       <span>Grade<b class="grade">${grade}</b></span>
     </div>
-    ${s.best ? `<p class="best">Best: ${formatTime(s.best.timeLeft)} left · Grade ${s.best.grade}</p>` : ''}
+    ${s.best && (s.best.timeLeft !== s.timeLeft || s.best.grade !== grade) ? `<p class="best">Best: ${formatTime(s.best.timeLeft)} left · Grade ${s.best.grade}</p>` : ''}
     <button type="button" class="big-btn play" data-action="restart">↻ Play again</button>
   </section></div>`;
   }

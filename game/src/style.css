@@ -8,16 +8,19 @@ button:focus-visible { outline: 4px solid #f26d4f; outline-offset: 2px; }
 #app { width: min(1280px, 100vw); margin: 0 auto; background: #fff3d6; box-shadow: 0 0 60px rgba(0,0,0,.5); }
 
 /* Top bar: room tabs, seal tracker, ferry timer, tools */
-#topbar { height: 56px; display: flex; align-items: center; gap: 10px; padding: 6px 12px; background: #0f766e; flex-wrap: nowrap; overflow: hidden; }
+#topbar { height: 56px; display: flex; align-items: center; gap: 8px; padding: 6px 10px; background: #0f766e; flex-wrap: nowrap; overflow: hidden; }
 #topbar > * { flex: none; }
 #topbar button { white-space: nowrap; }
 #topbar nav { display: flex; gap: 6px; }
 .room-tab { border: 3px solid #173f3a; background: #fff3d6; color: #173f3a; font-weight: bold;
   font-size: 15px; padding: 7px 10px; border-radius: 12px; }
 .room-tab.active { background: #f5b921; }
-#tracker { display: flex; gap: 8px; margin: 0 auto; }
-.seal-chip { font-size: 16px; font-weight: bold; letter-spacing: 1px; padding: 5px 9px; white-space: nowrap; border-radius: 999px;
-  background: #e9dfc8; color: #6b5d40; border: 3px solid #173f3a; }
+#tracker { display: flex; gap: 6px; margin: 0 auto; }
+.seal-chip { font-size: 16px; font-weight: bold; letter-spacing: 1px; padding: 4px 8px; white-space: nowrap; border-radius: 999px;
+  background: #e9dfc8; color: #6b5d40; border: 3px solid #173f3a; display: inline-flex; align-items: center; gap: 5px; }
+.chip-icon { width: 19px; height: 19px; flex: none; }
+.card .chip-icon { width: 22px; height: 22px; vertical-align: -5px; }
+.mute-icon { width: 26px; height: 25px; display: block; }
 .seal-chip.lit { background: #f5b921; color: #173f3a; box-shadow: 0 0 14px #ffd76a; }
 #timerbox { display: flex; align-items: baseline; gap: 8px; color: #fff3d6; }
 .timer-label { font-size: 15px; font-weight: bold; }
