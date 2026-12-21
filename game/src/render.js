@@ -92,7 +92,7 @@ function stampPanel(s) {
   }).join('');
   const dots = STAMP_ORDER.map((_, i) => `<span class="seq-dot${i < s.stampSeq.length ? ' on' : ''}"></span>`).join('');
   return panelShell('Stamp Press', `
-    <p class="clue-strip">Album clue: <b>sun → wave → leaf → star</b></p>
+    <p class="clue-strip">The album clue is in your <b>notebook (N)</b>.</p>
     <div class="shape-row">${buttons}</div>
     <div class="seq-row">${dots}<span>${s.stampSeq.length} of 4 stamps</span></div>
     <p>Press the four shapes in album order. A wrong shape resets the press.</p>`);
@@ -118,7 +118,7 @@ function dialPanel(s) {
   const keys = ['1', '2', '3', '4', '5', '6', '7', '8', '9', 'clear', '0', 'enter']
     .map((k) => `<button type="button" class="dial-key${k.length > 1 ? ' wide' : ''}" data-dial="${k}">${k === 'clear' ? 'Clear' : k === 'enter' ? 'Enter ✓' : k}</button>`).join('');
   const clue = s.flags.bloomed
-    ? 'Petal digits: <b>sun 7 · wave 2 · leaf 9 · star 4</b> — album order.'
+    ? 'Four digits, in album order. Your <b>notebook (N)</b> remembers the petals.'
     : 'The dial wants four digits. A bloomed plant may know them.';
   return panelShell('Door Code Dial', `
     <p class="clue-strip">${clue}</p>

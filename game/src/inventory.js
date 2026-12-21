@@ -22,13 +22,25 @@ export function itemIcon(id) {
   return `<svg viewBox="0 0 80 80" aria-hidden="true">${ICONS[id] || ''}</svg>`;
 }
 
+// Items whose job is done stay visible as proof, greyed and tagged "used":
+// the iron key after the drawer, the crank once fitted, the great key once turned.
+function isUsed(s, id) {
+  if (id === 'ironKey') return Boolean(s.flags.drawerOpen);
+  if (id === 'crank') return Boolean(s.flags.bloomed);
+  if (id === 'greatKey') return Boolean(s.seals.key);
+  return false;
+}
+
 // Bottom bar: every item is a real button with icon + name; selected one is labelled.
 export function inventoryBar(s) {
-  const slots = s.inventory.map((id) => `
-    <button type="button" class="inv-item${s.selected === id ? ' selected' : ''}" data-item="${id}"
-      aria-pressed="${s.selected === id}" aria-label="${ITEMS[id].name}. ${ITEMS[id].blurb}">
-      ${itemIcon(id)}<span>${ITEMS[id].name}</span>
-    </button>`).join('');
+  const slots = s.inventory.map((id) => {
+    const used = isUsed(s, id);
+    return `
+    <button type="button" class="inv-item${s.selected === id ? ' selected' : ''}${used ? ' used' : ''}" data-item="${id}"
+      aria-pressed="${s.selected === id}" aria-label="${ITEMS[id].name}${used ? ' (used)' : ''}. ${ITEMS[id].blurb}">
+      ${itemIcon(id)}<span>${ITEMS[id].name}${used ? ' ✓ used' : ''}</span>
+    </button>`;
+  }).join('');
   const prompt = s.selected
     ? `<div class="inv-prompt">Use <b>${ITEMS[s.selected].name}</b> on… <small>(click a place or another item)</small></div>`
     : `<div class="inv-prompt">Inventory — click an item, then click where to use it.</div>`;

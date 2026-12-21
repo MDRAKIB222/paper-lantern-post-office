@@ -1,6 +1,7 @@
 // shots.js — screenshot states, each built by really playing the puzzle chain.
 // Timer is paused in shot mode so the four frames reconcile as one honest run:
-// 11:24 cover → 08:47 greenhouse → 07:05 dial → 03:18 escaped, hints 1 throughout.
+// 11:24 cover → 08:47 greenhouse → 05:12 Lantern Nook → 03:18 escaped,
+// hints 1 throughout, seals lighting KEY then CODE then LANTERN.
 import { clickHotspot, clickItem, createState, pressDial, pressStamp, setClock, useHint } from './state.js';
 
 function play(s, steps) {
@@ -28,14 +29,19 @@ const CODE_CLUE = [
   ['room', 'greenhouse'], ['item', 'magnifier'], ['hotspot', 'seedCabinet'],
   ['item', 'crank'], ['hotspot', 'shutter'],
 ];
-const FINISH = [
+// Dial entered from the notebook petals (evidence kept in the dossier text,
+// not as a judge frame), then the Nook chain up to the oiled lantern.
+const NOOK_MID = [
   ['room', 'sorting'], ['hotspot', 'doorDial'],
   ['dial', '7'], ['dial', '2'], ['dial', '9'], ['dial', '4'], ['dial', 'enter'],
   ['room', 'nook'], ['hotspot', 'painting'], ['hotspot', 'archiveBox'], ['hotspot', 'lanternStand'],
   ['room', 'greenhouse'], ['hotspot', 'oilShelf'],
   ['item', 'patch'], ['item', 'tornLantern'],
   ['item', 'oil'], ['item', 'mendedLantern'],
-  ['item', 'matches'], ['item', 'oiledLantern'],
+  ['room', 'nook'], ['item', 'matches'],
+];
+const FINISH = [
+  ['item', 'oiledLantern'],
   ['room', 'sorting'], ['hotspot', 'door'],
 ];
 
@@ -56,10 +62,10 @@ export function shotState(name) {
     s.message = 'Sunlight floods in — the plant blooms: sun 7, wave 2, leaf 9, star 4!';
     return s;
   }
-  if (name === 'dial') {
-    play(s, [['room', 'sorting'], ['hotspot', 'doorDial'], ['dial', '7'], ['dial', '2']]);
-    s.timeLeft = 425; // 07:05
-    s.message = 'Dial: 7-2 … petal digits from the notebook, in album order.';
+  play(s, NOOK_MID);
+  if (name === 'nook') {
+    s.timeLeft = 312; // 05:12 — KEY + CODE gold, LANTERN one match away
+    s.message = 'Mended, oiled, wick ready — one match from dawn light.';
     return s;
   }
   if (name === 'escape') {

@@ -68,26 +68,16 @@ export function formatTime(seconds) {
   return String(Math.floor(t / 60)).padStart(2, '0') + ':' + String(t % 60).padStart(2, '0');
 }
 
-// The one-line objective always names the next fair step, never a hidden one.
+// The one-line objective names the goal and the room's mood, never the solution:
+// exact steps live in the notebook, the messages and the 3-tier hints.
 export function objective(s) {
   const f = s.flags;
   if (s.screen === 'escaped') return 'The golden letter is on its way!';
-  if (sealsLit(s) === 3) return 'All 3 seals are gold — open the great brass door!';
-  if (!f.rugLifted) return 'Look around the Sorting Room. Something is hidden in plain sight.';
-  if (!f.drawerOpen) return 'Use the Small Iron Key on the desk drawer.';
-  if (!s.seals.key && !f.halfA) return 'KEY seal: work the stamp press in the album order.';
-  if (!s.seals.key && !f.halfB) return 'KEY seal: set the wall clock to sailing time.';
-  if (!s.seals.key && !has(s, 'greatKey')) return 'KEY seal: join the two brass key halves.';
-  if (!s.seals.key) return 'KEY seal: use the Great Brass Key on the door.';
-  if (!s.seals.code && !f.crankTaken) return 'CODE seal: read the seed cabinet label with the Magnifier.';
-  if (!s.seals.code && !f.bloomed) return 'CODE seal: crank the greenhouse shutter open to the sun.';
-  if (!s.seals.code) return 'CODE seal: enter the petal digits on the door dial.';
-  if (!s.seals.lantern && !f.matchesTaken) return 'LANTERN seal: something rattles behind the painting.';
-  if (!s.seals.lantern && !has(s, 'patch') && !has(s, 'mendedLantern') && !has(s, 'oiledLantern')) return 'LANTERN seal: find a rice-paper patch in the archive box.';
-  if (!s.seals.lantern && !has(s, 'mendedLantern') && !has(s, 'oiledLantern')) return 'LANTERN seal: mend the torn lantern with the patch.';
-  if (!s.seals.lantern && !has(s, 'oil') && !has(s, 'oiledLantern')) return 'LANTERN seal: fetch lamp oil from the greenhouse shelf.';
-  if (!s.seals.lantern && !has(s, 'oiledLantern')) return 'LANTERN seal: fill the mended lantern with oil.';
-  if (!s.seals.lantern) return 'LANTERN seal: light the lantern with a match.';
+  if (sealsLit(s) === 3) return 'All 3 seals are gold — the great brass door is waiting.';
+  if (!f.rugLifted) return 'Locked in before dawn. The Sorting Room is hiding something.';
+  if (!s.seals.key) return 'KEY seal is dark. Somewhere in here, brass is waiting to be whole.';
+  if (!s.seals.code) return 'CODE seal is dark. The Greenhouse keeps its numbers in the light.';
+  if (!s.seals.lantern) return 'LANTERN seal is dark. The Nook smells of paper, oil and matches.';
   return 'Open the 3 seals. Catch the dawn ferry.';
 }
 
@@ -211,6 +201,7 @@ export function clickHotspot(s, id) {
     case 'door': {
       if (sealsLit(s) === 3) {
         s.screen = 'escaped'; s.panel = null;
+        take(s, 'goldenLetter'); // delivered: it is on the dock now, not in the tray
         return done('The great brass door swings open onto the sunrise dock!', 'chime');
       }
       if (sel === 'greatKey' && !s.seals.key) {
@@ -262,7 +253,7 @@ export function pressStamp(s, shape) {
   const want = STAMP_ORDER[s.stampSeq.length];
   if (shape !== want) {
     s.stampSeq = [];
-    return fail('Thump — wrong shape. The press resets. Album order: sun → wave → leaf → star.', 'thump');
+    return fail('Thump — wrong shape. The press resets. The album remembers the order.', 'thump');
   }
   s.stampSeq.push(shape);
   if (s.stampSeq.length < 4) return done('Stamp ' + s.stampSeq.length + ' of 4 lands clean.', 'thump');
@@ -294,7 +285,7 @@ export function pressDial(s, digit) {
       return done('Clunk-chime! The CODE seal lights gold.', 'chime');
     }
     s.dialEntry = '';
-    return fail('Buzz — wrong code. The dial clears. Petals: sun 7 · wave 2 · leaf 9 · star 4.', 'thud');
+    return fail('Buzz — wrong code. The dial clears. Your notebook remembers the petals.', 'thud');
   }
   if (s.dialEntry.length < 4) s.dialEntry += digit;
   return done('Dial: ' + s.dialEntry.split('').join('-') + (s.dialEntry.length < 4 ? ' …' : ' — press Enter.'), 'click');

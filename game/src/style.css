@@ -61,6 +61,8 @@ button:focus-visible { outline: 4px solid #f26d4f; outline-offset: 2px; }
 .inv-item svg { width: 42px; height: 42px; }
 .inv-item:hover { background: #ffd76a; }
 .inv-item.selected { background: #f5b921; border-color: #f26d4f; box-shadow: 0 0 0 3px #f26d4f, 0 0 16px #ffd76a; }
+.inv-item.used { opacity: .55; filter: grayscale(.65); }
+.inv-item.used:hover { background: #fff3d6; }
 
 /* Panels (stamp press, clock, dial, notebook, hint, how to play) */
 .panel-backdrop, .overlay { position: absolute; inset: 0; display: flex; align-items: center;
