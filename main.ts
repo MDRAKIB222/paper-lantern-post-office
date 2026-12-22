@@ -1,15 +1,23 @@
-// A working best-game-01 entry (Node 22, standard library only): the game is this directory's
-// game/ folder, plain static files a desktop browser loads offline (game/index.html and its ES
-// modules, no library and no network request), and the program hands it in. It copies game/ and
-// screenshots/ from beside this file to /output and writes /output/dossier.json, the summary the
-// judge reads, with the vendored make.fun library. A starting point, not a winner: Block Dodger, a
-// plain 2D canvas game where a paddle dodges falling blocks and catches coins, with a title screen,
-// score, lives and levels, game over and restart, flat colours and no sound. Build your own game
-// (any genre, any library you vendor under game/, or none), put your 3 or 4 PNG or JPEG screenshots
-// in screenshots/ (the first by name is the cover) and run it.
+// PAPER LANTERN POST OFFICE — "Deliver the dawn letter" (Node 22, standard library only).
 //
-// Serve it locally with `node serve.ts`, then open http://localhost:8080.
-// Outside the grader's container, MAKEFUN_OUTPUT_DIR stands in for /output:
+// A hand-drawn escape room set in a small riverside post office at first light: the morning
+// ferry leaves at 06:45, and one last letter has to be stamped, sealed and carried out before
+// it goes. Three rooms — the counter hall, the sorting room and the lantern loft — hold eight
+// locks between them, and the great brass door at the end opens only when its three seals,
+// KEY, CODE and LANTERN, have each been earned. Clues you find are written into a notebook
+// you can reopen at any time, a three-step hint ladder nudges you before it ever tells you,
+// and the clock, your hint count and your seal count all feed the grade on the results card.
+//
+// The game itself is plain static files in game/ (game/index.html plus its ES modules): no
+// library, no build step and no network request, so a desktop browser plays it fully offline.
+// The four frames in screenshots/ are real renders of it, the first by name the cover. This
+// entrypoint hands the entry in: it copies game/ and screenshots/ beside this file into the
+// output folder and writes dossier.json there, the summary the judge reads, using the
+// vendored make.fun library.
+//
+// To play it yourself, serve the folder with `node serve.ts` and open http://localhost:8080.
+// To produce the hand-in bundle outside the grader's container, point MAKEFUN_OUTPUT_DIR at
+// a folder of your own instead of /output:
 //   mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
 
 import { cpSync, existsSync, mkdirSync, writeFileSync } from 'node:fs';
